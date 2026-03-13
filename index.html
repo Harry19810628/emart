@@ -1,0 +1,1148 @@
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英玛特科技 - 专业跨境电商科技公司</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP 动画库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <!-- ScrollReveal -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#e6f0ff',
+                            100: '#b3d1ff',
+                            200: '#80b3ff',
+                            300: '#4d94ff',
+                            400: '#1a75ff',
+                            500: '#0066ff',
+                            600: '#0052cc',
+                            700: '#003d99',
+                            800: '#002966',
+                            900: '#001433',
+                        },
+                        secondary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        dark: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #0ea5e9, #0066ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-bg {
+            background-image: url('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/049dbca8a2904c20b6ac4c69a93fbc85~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260312174033433E892012BE2241430A&rrcfp=f06b921b&x-expires=1775900470&x-signature=A8aOwgYTxQrCHTCPChCMb%2Bn3hbM%3D');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #0066ff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #0ea5e9, #0066ff);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 102, 255, 0.2);
+        }
+
+        .card {
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .service-card {
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .service-card:hover {
+            border-color: #0066ff;
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+            color: #0066ff;
+        }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .stats-item {
+            position: relative;
+        }
+
+        .stats-item::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 0;
+            height: 60%;
+            width: 1px;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .stats-item:last-child::after {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .stats-item::after {
+                display: none;
+            }
+        }
+
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: scale(1.02);
+        }
+
+        .team-card img {
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            color: #0066ff;
+        }
+
+        .mobile-menu {
+            transition: all 0.3s ease;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #0066ff;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background-color: #0052cc;
+            transform: translateY(-3px);
+        }
+        
+        /* 地图容器样式 */
+        .map-container {
+            width: 100%;
+            height: 500px;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        /* 产品图片加载优化 */
+        .product-img {
+            object-fit: cover;
+            background-color: #f3f4f6;
+            min-height: 256px;
+        }
+    </style>
+</head>
+<body class="bg-dark-50 text-dark-800">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center">
+                        <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/aaacf3aceca7463980d70c079eb44f30~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260312174720591BAD97E3C7CE47091E&amp;rrcfp=e75484ac&amp;x-expires=1773913640&amp;x-signature=adEmm%2FPaqiYlzhCOtddGqnVStsw%3D" alt="英玛特科技 Logo" class="h-10 w-10">
+                        <span class="ml-3 text-2xl font-bold text-primary-600">英玛特科技</span>
+                    </a>
+                </div>
+                
+                <!-- 桌面导航 -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-dark-600 hover:text-primary-500 font-medium">首页</a>
+                    <a href="#about" class="nav-link text-dark-600 hover:text-primary-500 font-medium">关于我们</a>
+                    <a href="#recruit" class="nav-link text-dark-600 hover:text-primary-500 font-medium">求贤纳士</a>
+                    <a href="#products" class="nav-link text-dark-600 hover:text-primary-500 font-medium">产品中心</a>
+                    <a href="#news" class="nav-link text-dark-600 hover:text-primary-500 font-medium">公司动态</a>
+                    <a href="#contact" class="nav-link text-dark-600 hover:text-primary-500 font-medium">联系我们</a>
+                    <a href="#contact" class="btn-primary text-white px-6 py-2 rounded-full font-medium">咨询方案</a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-dark-600 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 移动端导航菜单 -->
+            <div id="mobile-menu" class="mobile-menu md:hidden hidden pt-4 pb-2">
+                <a href="#home" class="block py-2 text-dark-600 hover:text-primary-500 font-medium">首页</a>
+                <a href="#about" class="block py-2 text-dark-600 hover:text-primary-500 font-medium">关于我们</a>
+                <a href="#recruit" class="block py-2 text-dark-600 hover:text-primary-500 font-medium">求贤纳士</a>
+                <a href="#products" class="block py-2 text-dark-600 hover:text-primary-500 font-medium">产品中心</a>
+                <a href="#news" class="block py-2 text-dark-600 hover:text-primary-500 font-medium">公司动态</a>
+                <a href="#contact" class="block py-2 text-dark-600 hover:text-primary-500 font-medium">联系我们</a>
+                <a href="#contact" class="block mt-3 btn-primary text-white px-6 py-2 rounded-full font-medium text-center">咨询方案</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首屏 Hero 区域 -->
+    <section id="home" class="hero-bg relative min-h-screen flex items-center pt-16">
+        <div class="absolute inset-0 bg-gradient-to-r from-dark-900/80 to-dark-900/60"></div>
+        <canvas id="hero-canvas"></canvas>
+        <div class="container mx-auto px-4 py-20 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 text-white mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                        专业<span class="gradient-text">跨境电商</span><br>连接全球商机
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-lg">
+                        英玛特科技专注于海外市场销售，已在Amazon、Walmart、Aliexpress等多个国际一线跨境电商平台开展业务，产品远销全球100多个国家与地区。
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#recruit" class="btn-primary text-white px-8 py-3 rounded-full font-medium text-center">
+                            了解招聘
+                        </a>
+                        <a href="#contact" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-full font-medium text-center hover:bg-white hover:text-primary-600 transition duration-300">
+                            联系我们
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/c78d6472215e45289ca6fd12129e7d69~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260312174033433E892012BE2241430A&amp;rrcfp=f06b921b&amp;x-expires=1775900476&amp;x-signature=9M9tbq%2FyJAoOX8xsfE9gAR5vAKs%3D" alt="数字化转型" class="w-full max-w-md animate-float">
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+
+    <!-- 关于我们 -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">关于我们</h2>
+                <div class="w-24 h-1 bg-primary-500 mx-auto mb-6"></div>
+                <p class="text-dark-500 max-w-3xl mx-auto">
+                    深圳市英玛特科技有限公司成立于2014年12月，公司总部设在广东深圳，同时在欧美日设有海外仓库，是一家专业从事跨境电子商务的科技型公司。公司的主要创始人均拥有10年以上跨境电子商务与互联网企业运营管理经验，涉及海外销售、客服、采购、物流、市场推广等多个专业领域。
+ <br>英玛特科技专注于海外市场销售，目前已在Amazon, Temu, Aliexpress, Walmart, Tiktok等多个国际一线跨境电商平台开展销售工作。公司的主要客户群体70%来自北美、欧盟，服务对象遍布全球，产品远销全球100多个国家与地区，2015-2025年期间年均增长率达34.7%。
+
+                </p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <img src="https://p3-doubao-search-sign.byteimg.com/labis/c8d6f39e2895e7943ff26e26a446eb72~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1788860445&amp;x-signature=agLbPP8SR%2FR%2FSa1jh98RsLMHDtU%3D" alt="关于英玛特科技" class="rounded-lg shadow-xl w-full">
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h3 class="text-2xl md:text-3xl font-bold mb-6 text-dark-800">我们的愿景</h3>
+                    <p class="text-dark-600 mb-6">
+                        打造世界一流的跨境电商网络品牌，通过对内外产业链条的整合、业务模式的挖掘，最大限度地扩大服务的深度和广度。
+                    </p>
+                    
+                    <h3 class="text-2xl md:text-3xl font-bold mb-6 text-dark-800">企业文化</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-primary-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-bolt text-primary-500 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-dark-700 mb-2">高效</h4>
+                                <p class="text-dark-500">关注每项工作的效率与产出，去繁就简、消除形式主义，优化流程，提高工作的规范化与标准化</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-primary-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-sync-alt text-primary-500 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-dark-700 mb-2">思变</h4>
+                                <p class="text-dark-500">敏锐的市场嗅觉，不断探索新的市场机会，培育、拓展新的业务，长久立于不败之地</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-primary-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-heart text-primary-500 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-dark-700 mb-2">坦诚</h4>
+                                <p class="text-dark-500">公司是一个利益的共同体，要求公司与员工之间，员工与员工之间的所有沟通需要坦诚</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-primary-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-user-shield text-primary-500 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-dark-700 mb-2">关注员工利益</h4>
+                                <p class="text-dark-500">公司的所有决策特别是涉及到员工利益的决策时，需要考虑到员工的利益不受损害</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 招聘中心（原服务板块） -->
+    <section id="recruit" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">招聘中心</h2>
+                <div class="w-24 h-1 bg-primary-500 mx-auto mb-6"></div>
+                <p class="text-dark-500 max-w-3xl mx-auto">
+                    英玛特科技始终坚持人才是企业发展的核心动力，我们诚邀有志之士加入，共同开拓跨境电商新未来。
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 招聘岗位1 -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-8">
+                    <div class="service-icon bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-shopping-cart text-2xl text-primary-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-dark-800">跨境电商运营专员</h3>
+                    <p class="text-dark-500 mb-6">
+                        负责Amazon/Tiktok/Temu等平台店铺运营，产品上架、优化、推广，提升店铺销量和排名。
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">1-3年跨境电商运营经验</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">英语四级及以上</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">熟悉平台规则和运营技巧</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-primary-500 font-medium flex items-center hover:text-primary-700 transition duration-300">
+                        立即应聘 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 招聘岗位2 -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-8">
+                    <div class="service-icon bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-truck text-2xl text-primary-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-dark-800">物流仓储主管</h3>
+                    <p class="text-dark-500 mb-6">
+                        负责海外仓管理、物流渠道优化、库存管控，确保货物高效流转和成本控制。
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">2-5年仓储物流管理经验</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">熟悉跨境物流流程</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">具备团队管理能力</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-primary-500 font-medium flex items-center hover:text-primary-700 transition duration-300">
+                        立即应聘 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 招聘岗位3 -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-8">
+                    <div class="service-icon bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-credit-card text-2xl text-primary-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-dark-800">外贸财务专员</h3>
+                    <p class="text-dark-500 mb-6">
+                        负责跨境结算、外汇管理、成本核算、税务申报等财务相关工作。
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">财会相关专业本科及以上</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">熟悉外贸财务流程</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">持有会计从业资格证</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-primary-500 font-medium flex items-center hover:text-primary-700 transition duration-300">
+                        立即应聘 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 招聘岗位4 -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-8">
+                    <div class="service-icon bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-globe-americas text-2xl text-primary-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-dark-800">海外市场推广</h3>
+                    <p class="text-dark-500 mb-6">
+                        负责海外市场调研、品牌推广、社交媒体运营、广告投放等营销工作。
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">英语六级或母语水平</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">熟悉海外社交媒体</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">有跨境营销经验优先</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-primary-500 font-medium flex items-center hover:text-primary-700 transition duration-300">
+                        立即应聘 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 招聘岗位5 -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-8">
+                    <div class="service-icon bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-brain text-2xl text-primary-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-dark-800">产品开发专员</h3>
+                    <p class="text-dark-500 mb-6">
+                        负责海外市场产品调研、选品、供应商开发、产品迭代优化等工作。
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">熟悉跨境电商选品逻辑</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">具备市场分析能力</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">有供应链资源优先</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-primary-500 font-medium flex items-center hover:text-primary-700 transition duration-300">
+                        立即应聘 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 招聘岗位6 -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-8">
+                    <div class="service-icon bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-2xl text-primary-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-dark-800">客服专员（英语）</h3>
+                    <p class="text-dark-500 mb-6">
+                        负责海外客户咨询解答、订单处理、售后问题解决、客户关系维护等工作。
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">英语流利，口语佳</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">有客服工作经验</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-dark-600">具备良好的沟通能力</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-primary-500 font-medium flex items-center hover:text-primary-700 transition duration-300">
+                        立即应聘 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品展示 - 修复图片链接 -->
+    <section id="products" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">创新产品</h2>
+                <div class="w-24 h-1 bg-primary-500 mx-auto mb-6"></div>
+                <p class="text-dark-500 max-w-3xl mx-auto">
+                    英玛特科技已开发了包括儿童玩具、家居装饰、宠物用品在内的多个品类，超过10,000 SKU的产品。
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 儿童玩具 -->
+                <div class="card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/toys/800/600" alt="儿童玩具" class="product-img w-full h-64">
+                        <div class="absolute top-4 right-4 bg-primary-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            热销
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-dark-800">益智儿童玩具系列</h3>
+                        <p class="text-dark-500 mb-4">
+                            涵盖早教益智、动手拼装、创意DIY等多个系列，符合欧美安全标准，热销北美和欧洲市场。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-primary-100 text-primary-600 text-xs px-3 py-1 rounded-full">安全环保</span>
+                            <span class="bg-primary-100 text-primary-600 text-xs px-3 py-1 rounded-full">益智早教</span>
+                            <span class="bg-primary-100 text-primary-600 text-xs px-3 py-1 rounded-full">跨境爆款</span>
+                        </div>
+                        <a href="#contact" class="text-primary-500 font-medium flex items-center hover:text-primary-700 transition duration-300">
+                            了解详情 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 家居装饰 -->
+                <div class="card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/home/800/600" alt="家居装饰" class="product-img w-full h-64">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-dark-800">北欧风家居装饰</h3>
+                        <p class="text-dark-500 mb-4">
+                            简约北欧风格家居装饰产品，包括墙面装饰、桌面摆件、收纳用品等，深受欧美中产阶级喜爱。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-primary-100 text-primary-600 text-xs px-3 py-1 rounded-full">北欧风格</span>
+                            <span class="bg-primary-100 text-primary-600 text-xs px-3 py-1 rounded-full">环保材质</span>
+                            <span class="bg-primary-100 text-primary-600 text-xs px-3 py-1 rounded-full">热销爆款</span>
+                        </div>
+                        <a href="#contact" class="text-primary-500 font-medium flex items-center hover:text-primary-700 transition duration-300">
+                            了解详情 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 宠物用品 -->
+                <div class="card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/pet/800/600" alt="宠物用品" class="product-img w-full h-64">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-dark-800">多功能宠物用品</h3>
+                        <p class="text-dark-500 mb-4">
+                            宠物窝、宠物玩具、喂食器、牵引绳等全品类宠物用品，设计人性化，质量可靠，覆盖猫狗等主流宠物。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-primary-100 text-primary-600 text-xs px-3 py-1 rounded-full">安全耐用</span>
+                            <span class="bg-primary-100 text-primary-600 text-xs px-3 py-1 rounded-full">多功能</span>
+                            <span class="bg-primary-100 text-primary-600 text-xs px-3 py-1 rounded-full">跨境热销</span>
+                        </div>
+                        <a href="#contact" class="text-primary-500 font-medium flex items-center hover:text-primary-700 transition duration-300">
+                            了解详情 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#contact" class="btn-primary text-white px-8 py-3 rounded-full font-medium inline-block">
+                    查看更多产品
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 公司动态（原案例板块） -->
+    <section id="news" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">公司动态</h2>
+                <div class="w-24 h-1 bg-primary-500 mx-auto mb-6"></div>
+                <p class="text-dark-500 max-w-3xl mx-auto">
+                    关注英玛特科技最新动态，了解跨境电商行业前沿资讯和公司发展成果。
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 动态1 -->
+                <div class="card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/2349555348217004043~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1788860445&amp;x-signature=HcLL%2F7vhblJA%2FOIn73FNkP%2B5uDM%3D" alt="公司动态" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-dark-800">英玛特科技新增欧洲海外仓</h3>
+                            <span class="bg-blue-100 text-blue-600 text-xs px-3 py-1 rounded-full">2024-03-15</span>
+                        </div>
+                        <p class="text-dark-500 mb-4">
+                            为进一步提升欧洲市场服务效率，英玛特科技在德国汉堡新增海外仓，仓储面积达1000平方米，覆盖欧盟主要国家。
+                        </p>
+                        <a href="#contact" class="text-primary-500 font-medium flex items-center hover:text-primary-700 transition duration-300">
+                            查看详情 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 动态2 -->
+                <div class="card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/2294462445443088399~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1788860445&amp;x-signature=oYR6SmBEoIPL%2Fysk68ZdfyVJCo0%3D" alt="公司动态" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-dark-800">2025年销售额突破1.5亿</h3>
+                            <span class="bg-green-100 text-green-600 text-xs px-3 py-1 rounded-full">2024-01-10</span>
+                        </div>
+                        <p class="text-dark-500 mb-4">
+                            英玛特科技2023年跨境电商销售额突破1.5亿元人民币，同比增长35%，其中北美市场贡献60%，欧洲市场增长最快。
+                        </p>
+                        <a href="#contact" class="text-primary-500 font-medium flex items-center hover:text-primary-700 transition duration-300">
+                            查看详情 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 动态3 -->
+                <div class="card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/918814270560927885~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1788860445&amp;x-signature=r%2B2RyqPjRyAARJcaSerj7SbYwjM%3D" alt="公司动态" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-dark-800">与10家优质供应商达成合作</h3>
+                            <span class="bg-purple-100 text-purple-600 text-xs px-3 py-1 rounded-full">2024-02-20</span>
+                        </div>
+                        <p class="text-dark-500 mb-4">
+                            英玛特科技新增10家优质供应商合作，涵盖儿童玩具、家居装饰等品类，进一步丰富产品SKU，提升供应链稳定性。
+                        </p>
+                        <a href="#contact" class="text-primary-500 font-medium flex items-center hover:text-primary-700 transition duration-300">
+                            查看详情 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#contact" class="btn-primary text-white px-8 py-3 rounded-full font-medium inline-block">
+                    查看更多动态
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 客户评价 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">客户评价</h2>
+                <div class="w-24 h-1 bg-primary-500 mx-auto mb-6"></div>
+                <p class="text-dark-500 max-w-3xl mx-auto">
+                    来自全球客户的真实评价，见证英玛特科技的专业服务和优质产品。
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 评价卡片 1 -->
+                <div class="testimonial-card bg-gray-50 rounded-xl p-8 shadow-md">
+                    <div class="flex items-center mb-6">
+                        <div class="text-yellow-400 flex">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="ml-2 text-dark-500">5.0</span>
+                    </div>
+                    <p class="text-dark-600 italic mb-6">
+                        "英玛特科技团队的专业能力令人印象深刻，他们帮助我们成功进入北美市场，销售额在短短6个月内增长了200%，是值得信赖的跨境电商合作伙伴。"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-primary-500 font-bold text-xl">Z</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-dark-800">李总</h4>
+                            <p class="text-dark-500 text-sm">某电子产品制造商CEO</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 评价卡片 2 -->
+                <div class="testimonial-card bg-gray-50 rounded-xl p-8 shadow-md">
+                    <div class="flex items-center mb-6">
+                        <div class="text-yellow-400 flex">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="ml-2 text-dark-500">5.0</span>
+                    </div>
+                    <p class="text-dark-600 italic mb-6">
+                        "与英玛特科技合作是一次非常愉快的体验，他们不仅了解跨境电商市场，而且服务态度好，能够深入理解我们的产品特点，提供针对性的市场策略。"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-primary-500 font-bold text-xl">L</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-dark-800">王经理</h4>
+                            <p class="text-dark-500 text-sm">某服饰品牌营销总监</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 评价卡片 3 -->
+                <div class="testimonial-card bg-gray-50 rounded-xl p-8 shadow-md">
+                    <div class="flex items-center mb-6">
+                        <div class="text-yellow-400 flex">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="ml-2 text-dark-500">4.5</span>
+                    </div>
+                    <p class="text-dark-600 italic mb-6">
+                        "英玛特科技的团队反应迅速，解决问题的能力强，他们提供的海外仓储和物流服务非常高效，客户满意度大幅提升，得到了我们公司上下的一致好评。"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-primary-500 font-bold text-xl">W</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-dark-800">张总</h4>
+                            <p class="text-dark-500 text-sm">某珠宝首饰供应商总经理</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 合作伙伴 -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">合作伙伴</h2>
+                <div class="w-24 h-1 bg-primary-500 mx-auto mb-6"></div>
+                <p class="text-dark-500 max-w-3xl mx-auto">
+                    英玛特科技与全球知名电商平台和供应商建立了长期稳定的合作关系，共同开拓全球市场。
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center justify-items-center">
+                <div class="grayscale hover:grayscale-0 transition duration-300">
+                    <div class="w-32 h-20 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                        <span class="text-2xl font-bold text-gray-400">Amazon</span>
+                    </div>
+                </div>
+                <div class="grayscale hover:grayscale-0 transition duration-300">
+                    <div class="w-32 h-20 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                        <span class="text-2xl font-bold text-gray-400">eBay</span>
+                    </div>
+                </div>
+                <div class="grayscale hover:grayscale-0 transition duration-300">
+                    <div class="w-32 h-20 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                        <span class="text-2xl font-bold text-gray-400">Wish</span>
+                    </div>
+                </div>
+                <div class="grayscale hover:grayscale-0 transition duration-300">
+                    <div class="w-32 h-20 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                        <span class="text-2xl font-bold text-gray-400">Aliexpress</span>
+                    </div>
+                </div>
+                <div class="grayscale hover:grayscale-0 transition duration-300">
+                    <div class="w-32 h-20 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                        <span class="text-2xl font-bold text-gray-400">Lazada</span>
+                    </div>
+                </div>
+                <div class="grayscale hover:grayscale-0 transition duration-300">
+                    <div class="w-32 h-20 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                        <span class="text-2xl font-bold text-gray-400">DHL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们（替换为地图） -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">联系我们</h2>
+                <div class="w-24 h-1 bg-primary-500 mx-auto mb-6"></div>
+                <p class="text-dark-500 max-w-3xl mx-auto">
+                    无论您是寻求跨境电商合作，还是希望了解我们的产品和服务，英玛特科技团队随时为您提供专业支持。
+                </p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2">
+                    <!-- 替换为地图 -->
+                    <div class="map-container">
+                        <iframe src="https://map.baidu.com/mobile/webapp/search/index/qt=s&wd=深圳市龙华区民治街道1970文化创意产业园&c=深圳&from=webmap&anchor=BL&from=webmap" 
+                                width="100%" 
+                                height="100%" 
+                                frameborder="0" 
+                                style="border:0" 
+                                allowfullscreen></iframe>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="bg-gray-50 rounded-xl p-8 h-full">
+                        <h3 class="text-2xl font-bold mb-6 text-dark-800">联系方式</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-primary-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-map-marker-alt text-primary-500"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark-700 mb-1">公司地址</h4>
+                                    <p class="text-dark-500">深圳市龙华区民治街道1970文化创意产业园A栋</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-primary-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-phone-alt text-primary-500"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark-700 mb-1">联系电话</h4>
+                                    <p class="text-dark-500">0755-82796360</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-primary-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-envelope text-primary-500"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark-700 mb-1">电子邮箱</h4>
+                                    <p class="text-dark-500">contact@emarttech.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-primary-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-clock text-primary-500"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark-700 mb-1">工作时间</h4>
+                                    <p class="text-dark-500">周一至周五: 9:00 - 18:00</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-bold text-dark-700 mb-4">关注我们</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="social-icon bg-primary-100 w-10 h-10 rounded-full flex items-center justify-center text-primary-500 hover:bg-primary-500 hover:text-white transition duration-300">
+                                    <i class="fab fa-weixin"></i>
+                                </a>
+                                <a href="#" class="social-icon bg-primary-100 w-10 h-10 rounded-full flex items-center justify-center text-primary-500 hover:bg-primary-500 hover:text-white transition duration-300">
+                                    <i class="fab fa-weibo"></i>
+                                </a>
+                                <a href="#" class="social-icon bg-primary-100 w-10 h-10 rounded-full flex items-center justify-center text-primary-500 hover:bg-primary-500 hover:text-white transition duration-300">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="social-icon bg-primary-100 w-10 h-10 rounded-full flex items-center justify-center text-primary-500 hover:bg-primary-500 hover:text-white transition duration-300">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/c53e0dc0c06e45e9b49c22f1b67ce72d~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260312174033433E892012BE2241430A&amp;rrcfp=f06b921b&amp;x-expires=1775900469&amp;x-signature=671EbEe5fOKCpTFKKKnawKvIv10%3D" alt="英玛特科技 Logo" class="h-10 w-10">
+                        <span class="ml-3 text-2xl font-bold text-white">英玛特科技</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        专业从事跨境电商销售，连接全球商机，为中国制造和海外消费者搭建高效的国际贸易桥梁。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">快速链接</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition duration-300">首页</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition duration-300">关于我们</a></li>
+                        <li><a href="#recruit" class="text-gray-400 hover:text-white transition duration-300">求贤纳士</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-white transition duration-300">产品中心</a></li>
+                        <li><a href="#news" class="text-gray-400 hover:text-white transition duration-300">公司动态</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition duration-300">联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">招聘岗位</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#recruit" class="text-gray-400 hover:text-white transition duration-300">跨境电商运营</a></li>
+                        <li><a href="#recruit" class="text-gray-400 hover:text-white transition duration-300">物流仓储管理</a></li>
+                        <li><a href="#recruit" class="text-gray-400 hover:text-white transition duration-300">外贸财务</a></li>
+                        <li><a href="#recruit" class="text-gray-400 hover:text-white transition duration-300">海外市场推广</a></li>
+                        <li><a href="#recruit" class="text-gray-400 hover:text-white transition duration-300">产品开发</a></li>
+                        <li><a href="#recruit" class="text-gray-400 hover:text-white transition duration-300">英语客服</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">联系我们</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary-400"></i>
+                            <span class="text-gray-400">深圳市龙华区民治街道1970文化创意产业园</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt mt-1 mr-3 text-primary-400"></i>
+                            <span class="text-gray-400">0755-82796360</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3 text-primary-400"></i>
+                            <span class="text-gray-400">contact@emarttech.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-clock mt-1 mr-3 text-primary-400"></i>
+                            <span class="text-gray-400">周一至周五: 9:00 - 18:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© 2024 英玛特科技. 保留所有权利。</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">隐私政策</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">服务条款</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">网站地图</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <div id="scroll-top" class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 返回顶部按钮
+        const scrollTopBtn = document.getElementById('scroll-top');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 数字增长动画
+        function animateCounter(elementId, target, duration = 2000) {
+            const element = document.getElementById(elementId);
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString();
+                }
+            }, 16);
+        }
+        
+        // 监听滚动触发数字动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter('counter-clients', 500);
+                    animateCounter('counter-projects', 10000);
+                    animateCounter('counter-countries', 100);
+                    animateCounter('counter-awards', 20);
+                    observer.disconnect();
+                }
+            });
+        });
+        
+        observer.observe(document.getElementById('counter-clients'));
+        
+        // 初始化ScrollReveal动画
+        ScrollReveal({
+            distance: '30px',
+            duration: 1000,
+            easing: 'ease-in-out',
+            delay: 100
+        });
+        
+        ScrollReveal().reveal('.service-card, .card, .testimonial
